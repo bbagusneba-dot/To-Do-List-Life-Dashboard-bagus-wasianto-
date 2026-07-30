@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,147 +8,303 @@
 </head>
 <body>
 
-  <!-- ===== TOP BAR ===== -->
-  <header class="topbar">
-    <div class="topbar__left">
-      <span id="current-date"></span>
-    </div>
-    <div class="topbar__right">
-      <button id="theme-toggle" class="btn btn--icon" title="Toggle dark/light mode">
-        <span id="theme-icon">🌙</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- ===== MAIN CONTENT ===== -->
-  <main class="dashboard">
-
-    <!-- GREETING SECTION -->
-    <section class="card greeting-card">
-      <div class="greeting__time" id="current-time"></div>
-      <div class="greeting__message" id="greeting-message"></div>
-      <div class="greeting__name-row">
-        <span id="greeting-name-display"></span>
-        <button class="btn btn--ghost btn--sm" id="edit-name-btn" title="Change your name">✏️</button>
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__logo">
+        <span class="sidebar__logo-icon">⚡</span>
+        <span class="sidebar__logo-text">LifeBoard</span>
       </div>
-      <!-- Name edit modal inline -->
-      <div id="name-modal" class="modal hidden">
-        <div class="modal__box">
-          <h3>What's your name?</h3>
-          <input type="text" id="name-input" class="input" placeholder="Enter your name…" maxlength="30" />
-          <div class="modal__actions">
-            <button class="btn btn--primary" id="save-name-btn">Save</button>
-            <button class="btn btn--ghost" id="cancel-name-btn">Cancel</button>
+      <button class="sidebar__toggle" id="sidebar-toggle" title="Collapse sidebar">‹</button>
+    </div>
+
+    <nav class="sidebar__nav">
+      <div class="sidebar__section-label">MAIN</div>
+      <a href="#" class="sidebar__link active" data-section="dashboard">
+        <span class="sidebar__link-icon">🏠</span>
+        <span class="sidebar__link-text">Dashboard</span>
+      </a>
+      <a href="#" class="sidebar__link" data-section="tasks">
+        <span class="sidebar__link-icon">✅</span>
+        <span class="sidebar__link-text">To-Do List</span>
+        <span class="sidebar__badge" id="sidebar-task-count">0</span>
+      </a>
+      <a href="#" class="sidebar__link" data-section="timer">
+        <span class="sidebar__link-icon">⏱️</span>
+        <span class="sidebar__link-text">Focus Timer</span>
+      </a>
+      <a href="#" class="sidebar__link" data-section="links">
+        <span class="sidebar__link-icon">🔗</span>
+        <span class="sidebar__link-text">Quick Links</span>
+      </a>
+
+      <div class="sidebar__section-label">SETTINGS</div>
+      <a href="#" class="sidebar__link" id="theme-nav-btn">
+        <span class="sidebar__link-icon" id="theme-nav-icon">☀️</span>
+        <span class="sidebar__link-text" id="theme-nav-text">Light Mode</span>
+      </a>
+      <a href="#" class="sidebar__link" id="edit-name-btn">
+        <span class="sidebar__link-icon">👤</span>
+        <span class="sidebar__link-text">Change Name</span>
+      </a>
+    </nav>
+
+    <div class="sidebar__footer">
+      <div class="sidebar__user">
+        <div class="sidebar__avatar" id="sidebar-avatar">B</div>
+        <div class="sidebar__user-info">
+          <div class="sidebar__user-name" id="sidebar-user-name">User</div>
+          <div class="sidebar__user-role">Personal Dashboard</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN AREA ===== -->
+  <div class="main-wrap" id="main-wrap">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar__left">
+        <button class="topbar__menu-btn" id="mobile-menu-btn">☰</button>
+        <div class="topbar__breadcrumb">
+          <span id="topbar-section-title">Dashboard</span>
+        </div>
+      </div>
+      <div class="topbar__center">
+        <div class="topbar__clock" id="current-time">00:00:00</div>
+      </div>
+      <div class="topbar__right">
+        <span class="topbar__date" id="current-date"></span>
+        <button class="topbar__icon-btn" id="theme-toggle" title="Toggle theme">
+          <span id="theme-icon">☀️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <main class="content">
+
+      <!-- ======= DASHBOARD SECTION ======= -->
+      <section class="section active" id="section-dashboard">
+
+        <!-- Greeting Banner -->
+        <div class="greeting-banner">
+          <div class="greeting-banner__left">
+            <div class="greeting-banner__sub" id="greeting-message">Good morning</div>
+            <div class="greeting-banner__title">
+              Welcome back, <span id="greeting-name">User</span>! 👋
+            </div>
+            <div class="greeting-banner__desc">Here's what's happening today.</div>
+          </div>
+          <div class="greeting-banner__right">
+            <div class="greeting-banner__date-big" id="greeting-date-big"></div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- MIDDLE ROW: Timer + Quick Links -->
-    <div class="middle-row">
-
-      <!-- FOCUS TIMER SECTION -->
-      <section class="card timer-card">
-        <h2 class="card__title">Focus Timer</h2>
-        <div class="timer__display" id="timer-display">25:00</div>
-        <div class="timer__progress">
-          <div class="timer__progress-bar" id="timer-progress-bar"></div>
+        <!-- Stat Cards -->
+        <div class="stats-row">
+          <div class="stat-card stat-card--blue">
+            <div class="stat-card__icon">✅</div>
+            <div class="stat-card__body">
+              <div class="stat-card__value" id="stat-total">0</div>
+              <div class="stat-card__label">Total Tasks</div>
+            </div>
+          </div>
+          <div class="stat-card stat-card--green">
+            <div class="stat-card__icon">🎯</div>
+            <div class="stat-card__body">
+              <div class="stat-card__value" id="stat-done">0</div>
+              <div class="stat-card__label">Completed</div>
+            </div>
+          </div>
+          <div class="stat-card stat-card--orange">
+            <div class="stat-card__icon">⏳</div>
+            <div class="stat-card__body">
+              <div class="stat-card__value" id="stat-active">0</div>
+              <div class="stat-card__label">Remaining</div>
+            </div>
+          </div>
+          <div class="stat-card stat-card--purple">
+            <div class="stat-card__icon">🔗</div>
+            <div class="stat-card__body">
+              <div class="stat-card__value" id="stat-links">0</div>
+              <div class="stat-card__label">Quick Links</div>
+            </div>
+          </div>
         </div>
-        <div class="timer__mode-label" id="timer-mode-label">Pomodoro</div>
 
-        <!-- Custom duration row -->
-        <div class="timer__custom-row">
-          <label for="custom-minutes" class="label--sm">Set minutes:</label>
-          <input type="number" id="custom-minutes" class="input input--sm" min="1" max="99" value="25" />
-          <button class="btn btn--ghost btn--sm" id="apply-duration-btn">Apply</button>
-        </div>
+        <!-- Bottom Row: Quick Tasks Preview + Quick Links Preview -->
+        <div class="dashboard-grid">
 
-        <div class="timer__controls">
-          <button class="btn btn--primary" id="start-btn">▶ Start</button>
-          <button class="btn btn--secondary" id="stop-btn" disabled>⏸ Stop</button>
-          <button class="btn btn--ghost" id="reset-btn">↺ Reset</button>
-        </div>
+          <!-- Recent Tasks -->
+          <div class="card">
+            <div class="card__head">
+              <h3 class="card__title">Recent Tasks</h3>
+              <a href="#" class="card__action" data-goto="tasks">View all →</a>
+            </div>
+            <ul class="mini-task-list" id="mini-task-list">
+              <li class="empty-state">No tasks yet.</li>
+            </ul>
+          </div>
 
-        <!-- Session modes -->
-        <div class="timer__modes">
-          <button class="btn btn--chip active" data-mode="pomodoro" data-minutes="25">Pomodoro</button>
-          <button class="btn btn--chip" data-mode="short" data-minutes="5">Short Break</button>
-          <button class="btn btn--chip" data-mode="long" data-minutes="15">Long Break</button>
+          <!-- Quick Links Preview -->
+          <div class="card">
+            <div class="card__head">
+              <h3 class="card__title">Quick Links</h3>
+              <a href="#" class="card__action" data-goto="links">Manage →</a>
+            </div>
+            <div class="mini-links" id="mini-links-list">
+              <p class="empty-state">No links yet.</p>
+            </div>
+          </div>
+
         </div>
       </section>
 
-      <!-- QUICK LINKS SECTION -->
-      <section class="card links-card">
-        <h2 class="card__title">Quick Links</h2>
-        <div id="links-list" class="links__grid"></div>
-        <form id="add-link-form" class="links__form">
-          <input type="text" id="link-name" class="input" placeholder="Label (e.g. YouTube)" maxlength="20" required />
-          <input type="url" id="link-url" class="input" placeholder="https://…" required />
-          <button type="submit" class="btn btn--primary btn--full">+ Add Link</button>
-        </form>
+      <!-- ======= TASKS SECTION ======= -->
+      <section class="section" id="section-tasks">
+        <div class="section-header">
+          <h2 class="section-title">To-Do List</h2>
+        </div>
+        <div class="card">
+          <div class="card__head">
+            <div class="todo__filters">
+              <button class="chip active" data-filter="all">All</button>
+              <button class="chip" data-filter="active">Active</button>
+              <button class="chip" data-filter="completed">Completed</button>
+            </div>
+            <div class="todo__sort">
+              <select id="sort-select" class="select">
+                <option value="default">Default</option>
+                <option value="az">A → Z</option>
+                <option value="za">Z → A</option>
+                <option value="done">Done last</option>
+                <option value="undone">Done first</option>
+              </select>
+            </div>
+          </div>
+
+          <form id="add-task-form" class="input-row">
+            <input type="text" id="task-input" class="input" placeholder="Add a new task…" maxlength="120" autocomplete="off" required />
+            <button type="submit" class="btn btn--primary">+ Add</button>
+          </form>
+
+          <ul id="task-list" class="task-list"></ul>
+
+          <div class="todo__footer">
+            <span id="tasks-left" class="text-muted"></span>
+            <button class="btn btn--ghost btn--sm" id="clear-done-btn">Clear completed</button>
+          </div>
+        </div>
       </section>
 
-    </div><!-- /.middle-row -->
-
-    <!-- TO-DO LIST SECTION -->
-    <section class="card todo-card">
-      <div class="todo__header">
-        <h2 class="card__title">To-Do List</h2>
-        <div class="todo__controls">
-          <select id="sort-select" class="input input--sm">
-            <option value="default">Default order</option>
-            <option value="az">A → Z</option>
-            <option value="za">Z → A</option>
-            <option value="done">Done last</option>
-            <option value="undone">Done first</option>
-          </select>
+      <!-- ======= TIMER SECTION ======= -->
+      <section class="section" id="section-timer">
+        <div class="section-header">
+          <h2 class="section-title">Focus Timer</h2>
         </div>
-      </div>
+        <div class="timer-layout">
+          <div class="card timer-card">
+            <div class="timer__mode-chips">
+              <button class="chip active" data-mode="pomodoro" data-minutes="25">🍅 Pomodoro</button>
+              <button class="chip" data-mode="short" data-minutes="5">☕ Short Break</button>
+              <button class="chip" data-mode="long" data-minutes="15">🛋️ Long Break</button>
+            </div>
+            <div class="timer__circle">
+              <svg class="timer__svg" viewBox="0 0 200 200">
+                <circle class="timer__track" cx="100" cy="100" r="88" />
+                <circle class="timer__progress-ring" id="timer-ring" cx="100" cy="100" r="88" />
+              </svg>
+              <div class="timer__center">
+                <div class="timer__display" id="timer-display">25:00</div>
+                <div class="timer__mode-label" id="timer-mode-label">Pomodoro</div>
+              </div>
+            </div>
+            <div class="timer__controls">
+              <button class="btn btn--ghost" id="reset-btn">↺ Reset</button>
+              <button class="btn btn--primary btn--lg" id="start-btn">▶ Start</button>
+              <button class="btn btn--ghost" id="stop-btn" disabled>⏸ Stop</button>
+            </div>
+          </div>
+          <div class="card timer-side">
+            <h3 class="card__title">Custom Duration</h3>
+            <p class="text-muted" style="font-size:0.85rem;margin-bottom:16px;">Override the timer with your own duration.</p>
+            <div class="custom-row">
+              <input type="number" id="custom-minutes" class="input" min="1" max="99" value="25" />
+              <span class="text-muted" style="font-size:0.9rem;">minutes</span>
+            </div>
+            <button class="btn btn--primary btn--full" id="apply-duration-btn" style="margin-top:12px;">Apply Duration</button>
 
-      <form id="add-task-form" class="todo__form">
-        <input
-          type="text"
-          id="task-input"
-          class="input"
-          placeholder="Add a new task…"
-          maxlength="120"
-          autocomplete="off"
-          required
-        />
-        <button type="submit" class="btn btn--primary">Add</button>
-      </form>
+            <div class="timer-tips">
+              <div class="timer-tip">🍅 <strong>Pomodoro</strong> — 25 min deep work</div>
+              <div class="timer-tip">☕ <strong>Short Break</strong> — 5 min rest</div>
+              <div class="timer-tip">🛋️ <strong>Long Break</strong> — 15 min recharge</div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <!-- Filter tabs -->
-      <div class="todo__filters">
-        <button class="btn btn--chip active" data-filter="all">All</button>
-        <button class="btn btn--chip" data-filter="active">Active</button>
-        <button class="btn btn--chip" data-filter="completed">Completed</button>
-      </div>
+      <!-- ======= LINKS SECTION ======= -->
+      <section class="section" id="section-links">
+        <div class="section-header">
+          <h2 class="section-title">Quick Links</h2>
+        </div>
+        <div class="links-layout">
+          <div class="card links-card-main">
+            <div class="card__head">
+              <h3 class="card__title">Your Links</h3>
+            </div>
+            <div id="links-list" class="links-grid"></div>
+          </div>
+          <div class="card links-card-form">
+            <h3 class="card__title">Add New Link</h3>
+            <form id="add-link-form" class="link-form">
+              <label class="form-label">Label</label>
+              <input type="text" id="link-name" class="input" placeholder="e.g. YouTube" maxlength="20" required />
+              <label class="form-label">URL</label>
+              <input type="url" id="link-url" class="input" placeholder="https://…" required />
+              <button type="submit" class="btn btn--primary btn--full">+ Add Link</button>
+            </form>
+          </div>
+        </div>
+      </section>
 
-      <ul id="task-list" class="task-list"></ul>
+    </main>
+  </div>
 
-      <div class="todo__footer">
-        <span id="tasks-left"></span>
-        <button class="btn btn--ghost btn--sm" id="clear-done-btn">Clear completed</button>
-      </div>
-    </section>
+  <!-- ===== MODALS ===== -->
+  <div class="modal-backdrop hidden" id="modal-backdrop"></div>
 
-  </main>
-
-  <!-- ===== EDIT TASK MODAL ===== -->
   <div id="edit-modal" class="modal hidden">
     <div class="modal__box">
-      <h3>Edit Task</h3>
+      <div class="modal__head">
+        <h3>Edit Task</h3>
+        <button class="modal__close" id="cancel-edit-btn">✕</button>
+      </div>
       <input type="text" id="edit-task-input" class="input" maxlength="120" />
-      <div class="modal__actions">
-        <button class="btn btn--primary" id="save-edit-btn">Save</button>
-        <button class="btn btn--ghost" id="cancel-edit-btn">Cancel</button>
+      <div class="modal__foot">
+        <button class="btn btn--ghost" id="cancel-edit-btn2">Cancel</button>
+        <button class="btn btn--primary" id="save-edit-btn">Save Changes</button>
       </div>
     </div>
   </div>
-  <div class="modal__backdrop hidden" id="modal-backdrop"></div>
 
-  <!-- ===== TOAST NOTIFICATION ===== -->
+  <div id="name-modal" class="modal hidden">
+    <div class="modal__box">
+      <div class="modal__head">
+        <h3>Your Name</h3>
+        <button class="modal__close" id="cancel-name-btn">✕</button>
+      </div>
+      <input type="text" id="name-input" class="input" placeholder="Enter your name…" maxlength="30" />
+      <div class="modal__foot">
+        <button class="btn btn--ghost" id="cancel-name-btn2">Cancel</button>
+        <button class="btn btn--primary" id="save-name-btn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
   <div id="toast" class="toast hidden"></div>
 
   <script src="js/app.js"></script>
